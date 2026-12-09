@@ -71,6 +71,45 @@ These values and all displayed figures come from one fresh CPU run at 50 K, usin
 
 [Full numerical metrics](example_metrics.csv) · [Mass-balance diagnostic](mass_balance.png)
 
+## Ablation Study: Why Scaled LT-PINN?
+
+The three PINN formulations are independently trained
+from scratch and evaluated against the same
+Crank–Nicolson reference.
+
+The comparison is demonstrated at ΔT = 100 K,
+the most challenging operating condition in the study.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NarjesMalekjani/Scaled-LT-PINN/blob/main/LT_PINN_Ablation_Comparison.ipynb)
+
+### Comparison of the Three Formulations
+
+| Method | Field MARE | Locking time error |
+|---|---:|---:|
+| Baseline PINN | 95.92% | Not predicted |
+| LT-PINN | 4.74% | 3.83% |
+| Scaled LT-PINN | 1.18% | 0.50% |
+
+Results from a single Google Colab run at
+ΔT = 100 K, Pe = 48.01, seed = 42,
+using Quick training mode.
+
+### Concentration Profiles
+
+![Profile comparison](comparison_profiles.png)
+
+### Locking Point Prediction
+
+![Locking comparison](comparison_locking.png)
+
+### Prediction Accuracy
+
+![Error comparison](comparison_errors.png)
+
+The results illustrate the benefits of logarithmic
+concentration transformation and Péclet-based
+residual scaling for this challenging case.
+
 ## Demo scope
 
 This is a single-seed numerical demonstration of pre-locking transport, not experimental validation or a full reproduction of the published study. Exact solute mass conservation is not enforced; in the example, maximum absolute mass deviations over the common pre-lock interval are 8.93% (PINN) and 0.22% (CN). Field MARE and locking agreement should be interpreted alongside this diagnostic. The default 50 K Quick training run, including the GIF, was tested locally; other training settings and direct Colab execution of this revision have not yet been tested.
