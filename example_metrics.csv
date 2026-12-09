@@ -1,0 +1,2 @@
+superheating_K,mode,seed,Pe,CN_lock_s,PINN_lock_s,field_MARE_percent,surface_MAE_percentage_points,surface_MARE_percent,lock_absolute_relative_error_percent,CN_max_mass_deviation_percent,PINN_max_mass_deviation_percent
+50,Quick training,42,24.00727263895724,98.7244583195906,98.19594237834863,0.8246444397341935,0.5625959948971476,5.36581824420672,0.535344483259723,0.22313575048666934,8.93100207136861
